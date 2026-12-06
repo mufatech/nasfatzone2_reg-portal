@@ -6,6 +6,7 @@
     <table class="table table-success table-striped">
         <thead>
             <tr>
+                <th>S/N</th>
                 <th>Date Used</th>
                 <th>Category</th>
                 <th>Pin</th>
@@ -15,6 +16,7 @@
         <tbody>
             {% for pin in used_pins.items %}
             <tr>
+                 <td>{{ loop.index + (used_pins.page - 1) * used_pins.per_page }}</td>
                 <td>{{ pin.date_used.strftime('%Y-%m-%d %H:%M:%S') }}</td>
                 <td>{{ pin.category }}</td>
                 <td>{{ pin.value }}</td>
