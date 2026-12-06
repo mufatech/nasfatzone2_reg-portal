@@ -1,9 +1,9 @@
 import yagmail
 
 
-event_name = "Dawah Youth Camp 2025"
-event_date = "24th - 28th December 2025"
-location = "Towab Private Schools, Ijegun'25"
+event_name = "Dawah Youth Camp 2026"
+event_date = "24th - 28th December 2026"
+location = "NASFAT Model College, Iyana-Ipaja'26"
 # whatsapplink = "Follow this link to join Delegates group: https://chat.whatsapp.com/DBdjiShxtdN9u71hNP6lB5"
 subject = "Registration Confirmation"
 
