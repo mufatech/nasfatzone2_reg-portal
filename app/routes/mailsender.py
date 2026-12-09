@@ -45,4 +45,4 @@ def send_confirmation_email(name, email, number, branch, category):
         
     except:
         print("email not sending")
-#send_confirmation_email("Bose", "fabosedesidiqat@gmail.com")
+
