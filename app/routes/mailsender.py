@@ -10,7 +10,7 @@ def send_confirmation_email(name, email, number, branch, category):
     event_name = "Dawah Youth Camp 2026"
     event_date = "24th - 28th December 2026"
     location = "NASFAT Model College, Iyana-Ipaja"
-
+    whatsapp_link = "https://chat.whatsapp.com/BpLLMQG3Dg0BdwhVFWcOku"    
     subject = "Registration Confirmation - Dawah Youth Camp 2026"
 
     message = f"""
@@ -31,6 +31,20 @@ def send_confirmation_email(name, email, number, branch, category):
             <li><strong>Branch:</strong> {branch}</li>
             <li><strong>Category:</strong> {category}</li>
         </ul>
+
+         <p><strong>Join the Delegates WhatsApp Group:</strong></p>
+
+        <p>
+            <a href="{whatsapp_link}"
+               style="background-color:#25D366;
+                      color:white;
+                      padding:12px 20px;
+                      text-decoration:none;
+                      border-radius:5px;
+                      display:inline-block;">
+                CLICK TO JOIN THE DELEGATES WHATSAPP GROUP
+            </a>
+        </p>
 
         <p>We hope you will learn, unlearn and relearn.</p>
 
