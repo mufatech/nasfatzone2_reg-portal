@@ -6,7 +6,7 @@ from app.models.pin import Pin
 from flask_login import login_user
 from flask_mail import Mail, Message
 from datetime import datetime
-import threading
+# import threading
 from ..mailsender import send_confirmation_email
 
 
@@ -65,31 +65,36 @@ def register():
             )
             db.session.add(user)
 
-            # Send a welcome email
-            # send_welcome_email(user)
+            try:
+                # Save registration and PIN status first
+                db.session.commit()
 
-            db.session.commit()
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Delegate registration failed.")
+                flash("Registration could not be completed. Please try again.", "danger")
+                return render_template("root/register.html")
 
-            thread = threading.Thread(
-                target=send_confirmation_email,
-                args=(last_name, email, number, branch, category),
-                daemon=True,
+        # Send confirmation after successful database commit
+        full_name = f"{first_name} {last_name}"
+
+        email_sent = send_confirmation_email(
+            full_name,
+            email,
+            number,
+            branch,
+            category
+        )
+
+        if not email_sent:
+            app.logger.warning(
+                "Registration successful, but confirmation email failed for %s",
+                email
             )
-            thread.start()
 
-            return redirect(url_for("success_page"))  # Redirect to your login route
+        return redirect(url_for("success_page"))
 
     return render_template("root/register.html")
 
 
-# def send_welcome_email(user):
-#     try:
-#         subject = "Welcome To Nasfat Youth Wing Lagos zone 2 Camp 2024"
-#         html_template = render_template("user/welcome_email.html", user=user)
 
-#         msg = Message(subject, recipients=[user.email])
-#         msg.html = html_template
-
-#         mail.send(msg)
-#     except Exception as e:
-#         app.logger.error(str(e))
